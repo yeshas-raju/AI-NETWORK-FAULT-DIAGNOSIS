@@ -1,0 +1,6 @@
+{
+  "fault_type": "interface_shutdown",
+  "device": "EDGE-R1",
+  "interface": "GigabitEthernet0/1",
+  "description": "ISP-facing interface shut down, all users lose internet"
+}
