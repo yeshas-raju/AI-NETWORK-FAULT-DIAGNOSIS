@@ -1,0 +1,6 @@
+{
+  "fault_type": "interface_shutdown",
+  "device": "CORE-SW",
+  "interface": "GigabitEthernet1/0/2",
+  "description": "Core uplink to EDGE-R1 shut down, users lose internet and the edge router"
+}
