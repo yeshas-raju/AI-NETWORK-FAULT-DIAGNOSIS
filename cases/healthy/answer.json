@@ -1,0 +1,6 @@
+{
+  "fault_type": "none",
+  "device": null,
+  "interface": null,
+  "description": "Healthy baseline, everything works. Guest cannot ping 10.10.30.1 by design (GUEST-IN ACL)."
+}

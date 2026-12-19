@@ -1,0 +1,114 @@
+=== SALES-LT ===
+C:\>ipconfig
+
+Wireless0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::260:47FF:FEAA:5C33
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.99.106
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.99.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ping 10.10.99.1
+
+Pinging 10.10.99.1 with 32 bytes of data:
+
+Reply from 10.10.99.1: bytes=32 time=67ms TTL=255
+Reply from 10.10.99.1: bytes=32 time=9ms TTL=255
+Reply from 10.10.99.1: bytes=32 time=6ms TTL=255
+Reply from 10.10.99.1: bytes=32 time=15ms TTL=255
+
+Ping statistics for 10.10.99.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 6ms, Maximum = 67ms, Average = 24ms
+
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Request timed out.
+Request timed out.
+Request timed out.
+Reply from 8.8.8.8: bytes=32 time=6ms TTL=125
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 1, Lost = 3 (75% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 6ms, Maximum = 6ms, Average = 6ms
+
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 8.8.8.8: bytes=32 time=16ms TTL=125
+Reply from 8.8.8.8: bytes=32 time=9ms TTL=125
+Reply from 8.8.8.8: bytes=32 time=8ms TTL=125
+Reply from 8.8.8.8: bytes=32 time=30ms TTL=125
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 8ms, Maximum = 30ms, Average = 15ms
+
+
+=== GUEST-TEST-PC ===
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: FE80::20A:F3FF:FE81:810E
+   IPv6 Address....................: ::
+   IPv4 Address....................: 10.10.30.10
+   Subnet Mask.....................: 255.255.255.0
+   Default Gateway.................: ::
+                                     10.10.30.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: 
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+C:\>ping 10.10.30.1
+
+Pinging 10.10.30.1 with 32 bytes of data:
+
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+Reply from 10.10.30.1: Destination host unreachable.
+
+Ping statistics for 10.10.30.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 8.8.8.8: bytes=32 time<1ms TTL=125
+Reply from 8.8.8.8: bytes=32 time<1ms TTL=125
+Reply from 8.8.8.8: bytes=32 time=10ms TTL=125
+Reply from 8.8.8.8: bytes=32 time<1ms TTL=125
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 10ms, Average = 2ms
