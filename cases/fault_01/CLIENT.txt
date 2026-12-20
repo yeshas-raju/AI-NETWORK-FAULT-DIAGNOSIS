@@ -1,0 +1,50 @@
+=== SALES-LT ===
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+
+=== GUEST-TEST-PC ===
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+Reply from 10.10.255.1: Destination host unreachable.
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss)
