@@ -1,0 +1,56 @@
+{
+  "answer": {
+    "fault_type": "missing_route",
+    "device": "EDGE-R1",
+    "interface": null,
+    "description": "Default route 0.0.0.0/0 to ISP-R deleted, all interfaces still up"
+  },
+  "rules": [
+    "static route 0.0.0.0/0 via 203.0.113.2 was deleted from the config"
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "missing_route",
+      "device": "EDGE-R1",
+      "interface": null,
+      "root_cause": "EDGE-R1 is missing a default static route pointing to ISP-R across the 203.0.113.0/30 link. Because EDGE-R1 has no route to external networks, traffic destined for public IP addresses such as 8.8.8.8 is dropped at EDGE-R1, resulting in ICMP destination network unreachable replies to clients.",
+      "evidence": [
+        "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']",
+        "Gateway of last resort is not set",
+        "ip route 10.10.0.0 255.255.0.0 10.10.255.2"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2"
+      ]
+    },
+    "grounding": {
+      "passed": false,
+      "problems": [
+        "evidence not found in any output: SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']"
+      ],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "missing_route",
+      "device": "EDGE-R1",
+      "interface": null,
+      "root_cause": "EDGE-R1 is missing a default static route pointing to the ISP next-hop (203.0.113.2). When clients send packets to external destinations such as 8.8.8.8, EDGE-R1 has no matching route and returns ICMP destination unreachable messages.",
+      "evidence": [
+        "Gateway of last resort is not set",
+        "ip route 10.10.0.0 255.255.0.0 10.10.255.2"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
+}

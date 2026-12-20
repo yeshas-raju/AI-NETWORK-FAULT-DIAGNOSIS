@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "fault_type": "svi_down",
+    "device": "CORE-SW",
+    "interface": "Vlan30",
+    "description": "Guest VLAN 30 gateway SVI shut down, only guests lose connectivity"
+  },
+  "rules": [
+    "Vlan30 was up, now administratively down"
+  ]
+}

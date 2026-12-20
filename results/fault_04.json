@@ -1,0 +1,58 @@
+{
+  "answer": {
+    "fault_type": "missing_route",
+    "device": "EDGE-R1",
+    "interface": null,
+    "description": "Return route 10.10.0.0/16 to CORE-SW deleted, replies cannot get back to the LAN"
+  },
+  "rules": [
+    "static route 10.10.0.0/16 via 10.10.255.2 was deleted from the config"
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "missing_route",
+      "device": "EDGE-R1",
+      "interface": null,
+      "root_cause": "EDGE-R1 is missing a static route for the internal 10.10.0.0/16 network pointing towards CORE-SW (10.10.255.2). Without this route, return traffic un-NATted by EDGE-R1 destined for internal VLAN subnets matches the default route back out to the ISP and is lost. As a result, internal clients cannot receive replies from external hosts.",
+      "evidence": [
+        "Gateway of last resort is 203.0.113.2 to network 0.0.0.0",
+        "C       10.10.255.0/30 is directly connected, GigabitEthernet0/0",
+        "S*   0.0.0.0/0 [1/0] via 203.0.113.2"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "ip route 10.10.0.0 255.255.0.0 10.10.255.2",
+        "end"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "missing_route",
+      "device": "EDGE-R1",
+      "interface": null,
+      "root_cause": "EDGE-R1 lacks a static route for the internal 10.10.0.0/16 subnets pointing to CORE-SW (10.10.255.2). Outbound traffic is successfully translated and sent to the ISP, but inbound return packets are de-NATed to their original 10.10.x.x destinations and forwarded back out the default route toward the ISP, dropping the traffic.",
+      "evidence": [
+        "Gateway of last resort is 203.0.113.2 to network 0.0.0.0",
+        "C       10.10.255.0/30 is directly connected, GigabitEthernet0/0",
+        "L       10.10.255.1/32 is directly connected, GigabitEthernet0/0",
+        "S*   0.0.0.0/0 [1/0] via 203.0.113.2"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "ip route 10.10.0.0 255.255.0.0 10.10.255.2",
+        "end"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "answer": {
+    "fault_type": "interface_shutdown",
+    "device": "EDGE-R1",
+    "interface": "GigabitEthernet0/1",
+    "description": "ISP-facing interface shut down, all users lose internet"
+  },
+  "rules": [
+    "GigabitEthernet0/1 was up, now administratively down",
+    "static route 0.0.0.0/0 is still configured but not in the routing table, its next hop 203.0.113.2 is unreachable",
+    "GigabitEthernet0/0 is up/down, check the other end"
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "interface_shutdown",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/1",
+      "root_cause": "GigabitEthernet0/1 on EDGE-R1 is administratively shut down, severing the connection to ISP-R. As a result, EDGE-R1 cannot install its default route pointing to 203.0.113.2, causing it to return ICMP destination unreachable messages to clients attempting to reach 8.8.8.8.",
+      "evidence": [
+        "GigabitEthernet0/1     203.0.113.1     YES manual administratively down down",
+        "Gateway of last resort is not set",
+        " shutdown"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/1",
+        "no shutdown",
+        "end"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "interface_shutdown",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/1",
+      "root_cause": "The WAN interface GigabitEthernet0/1 on EDGE-R1 is administratively shutdown, which inactivates the default route pointing to the ISP. As a result, EDGE-R1 has no route to reach external destinations such as 8.8.8.8 and replies to clients with destination unreachable messages.",
+      "evidence": [
+        "GigabitEthernet0/1     203.0.113.1     YES manual administratively down down",
+        "Gateway of last resort is not set",
+        " shutdown"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/1",
+        "no shutdown"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
+}

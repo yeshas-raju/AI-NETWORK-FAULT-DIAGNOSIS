@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "fault_type": "ip_mismatch",
+    "device": "EDGE-R1",
+    "interface": "GigabitEthernet0/0",
+    "description": "EDGE-R1 G0/0 set to 10.10.255.5/30, not in CORE-SW's 10.10.255.0/30 subnet"
+  },
+  "rules": [
+    "GigabitEthernet0/0 IP changed from 10.10.255.1 to 10.10.255.5",
+    "static route 10.10.0.0/16 is still configured but not in the routing table, its next hop 10.10.255.2 is unreachable"
+  ]
+}

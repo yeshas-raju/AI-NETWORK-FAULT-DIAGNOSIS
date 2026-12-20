@@ -1,0 +1,60 @@
+{
+  "answer": {
+    "fault_type": "interface_shutdown",
+    "device": "CORE-SW",
+    "interface": "GigabitEthernet1/0/2",
+    "description": "Core uplink to EDGE-R1 shut down, users lose internet and the edge router"
+  },
+  "rules": [
+    "GigabitEthernet1/0/2 was up, now administratively down",
+    "static route 0.0.0.0/0 is still configured but not in the routing table, its next hop 10.10.255.1 is unreachable",
+    "GigabitEthernet0/0 is up/down, check the other end",
+    "static route 10.10.0.0/16 is still configured but not in the routing table, its next hop 10.10.255.2 is unreachable"
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "interface_shutdown",
+      "device": "CORE-SW",
+      "interface": "GigabitEthernet1/0/2",
+      "root_cause": "Interface GigabitEthernet1/0/2 on CORE-SW is administratively shutdown, disabling the routed uplink to EDGE-R1. Without an active link, the default route via 10.10.255.1 is withdrawn from CORE-SW's routing table. Consequently, internal VLAN clients cannot reach external networks such as 8.8.8.8.",
+      "evidence": [
+        "GigabitEthernet1/0/2   10.10.255.2     YES manual administratively down down",
+        " shutdown",
+        "GigabitEthernet0/0     10.10.255.1     YES manual up                    down"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet1/0/2",
+        "no shutdown"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "interface_shutdown",
+      "device": "CORE-SW",
+      "interface": "GigabitEthernet1/0/2",
+      "root_cause": "The uplink interface GigabitEthernet1/0/2 on CORE-SW is administratively shut down. This causes the 10.10.255.0/30 link to EDGE-R1 to be down, preventing CORE-SW from installing its default route to 10.10.255.1 into the routing table. Consequently, all traffic destined for external IP addresses such as 8.8.8.8 is dropped at CORE-SW with ICMP unreachable messages.",
+      "evidence": [
+        "GigabitEthernet1/0/2   10.10.255.2     YES manual administratively down down",
+        "Gateway of last resort is not set",
+        "GigabitEthernet0/0     10.10.255.1     YES manual up                    down"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet1/0/2",
+        "no shutdown"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
+}
