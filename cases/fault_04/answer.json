@@ -1,0 +1,6 @@
+{
+  "fault_type": "missing_route",
+  "device": "EDGE-R1",
+  "interface": null,
+  "description": "Return route 10.10.0.0/16 to CORE-SW deleted, replies cannot get back to the LAN"
+}
