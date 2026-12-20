@@ -1,0 +1,6 @@
+{
+  "fault_type": "ip_mismatch",
+  "device": "EDGE-R1",
+  "interface": "GigabitEthernet0/0",
+  "description": "EDGE-R1 G0/0 set to 10.10.255.5/30, not in CORE-SW's 10.10.255.0/30 subnet"
+}
