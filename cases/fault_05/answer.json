@@ -1,0 +1,6 @@
+{
+  "fault_type": "missing_route",
+  "device": "CORE-SW",
+  "interface": null,
+  "description": "CORE-SW default route 0.0.0.0/0 to EDGE-R1 deleted, all interfaces still up"
+}
