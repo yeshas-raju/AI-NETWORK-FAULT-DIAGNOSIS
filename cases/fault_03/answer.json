@@ -1,0 +1,6 @@
+{
+  "fault_type": "missing_route",
+  "device": "EDGE-R1",
+  "interface": null,
+  "description": "Default route 0.0.0.0/0 to ISP-R deleted, all interfaces still up"
+}
