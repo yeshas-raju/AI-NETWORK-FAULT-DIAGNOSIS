@@ -1,0 +1,6 @@
+{
+  "fault_type": "nat_misconfig",
+  "device": "EDGE-R1",
+  "interface": "GigabitEthernet0/0",
+  "description": "ip nat inside removed from G0/0, LAN traffic leaves untranslated and replies are dropped"
+}
