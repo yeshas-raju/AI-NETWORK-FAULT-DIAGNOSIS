@@ -7,5 +7,49 @@
   },
   "rules": [
     "Vlan30 was up, now administratively down"
-  ]
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "svi_down",
+      "device": "CORE-SW",
+      "interface": "Vlan30",
+      "root_cause": "The switched virtual interface Vlan30 on CORE-SW is administratively shut down. Because this SVI acts as the default gateway for VLAN 30, wired clients like GUEST-TEST-PC cannot route traffic off their subnet or reach external destinations like 8.8.8.8.",
+      "evidence": [
+        "GUEST-TEST-PC: ping 8.8.8.8 received 0/4, unreachable replies from nobody",
+        "Vlan30                 10.10.30.1      YES manual administratively down down"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface Vlan30",
+        "no shutdown"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "svi_down",
+      "device": "CORE-SW",
+      "interface": "Vlan30",
+      "root_cause": "The Switched Virtual Interface (SVI) for Vlan30 on CORE-SW is administratively shutdown. As a result, devices in VLAN 30 such as GUEST-TEST-PC cannot reach their default gateway or route traffic to external destinations.",
+      "evidence": [
+        "GUEST-TEST-PC: ping 8.8.8.8 received 0/4, unreachable replies from nobody",
+        "Vlan30                 10.10.30.1      YES manual administratively down down"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface Vlan30",
+        "no shutdown"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
 }

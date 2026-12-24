@@ -15,17 +15,16 @@
       "fault_type": "interface_shutdown",
       "device": "EDGE-R1",
       "interface": "GigabitEthernet0/1",
-      "root_cause": "GigabitEthernet0/1 on EDGE-R1 is administratively shut down, severing the connection to ISP-R. As a result, EDGE-R1 cannot install its default route pointing to 203.0.113.2, causing it to return ICMP destination unreachable messages to clients attempting to reach 8.8.8.8.",
+      "root_cause": "Interface GigabitEthernet0/1 on EDGE-R1 is administratively shut down, breaking the link to ISP-R. Because the interface is down, the default route pointing to 203.0.113.2 cannot be installed into the routing table. As a result, EDGE-R1 drops outbound traffic to external destinations like 8.8.8.8 and returns destination unreachable messages to clients.",
       "evidence": [
         "GigabitEthernet0/1     203.0.113.1     YES manual administratively down down",
-        "Gateway of last resort is not set",
-        " shutdown"
+        "shutdown",
+        "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']"
       ],
       "fix_commands": [
         "configure terminal",
         "interface GigabitEthernet0/1",
-        "no shutdown",
-        "end"
+        "no shutdown"
       ]
     },
     "grounding": {
@@ -39,11 +38,11 @@
       "fault_type": "interface_shutdown",
       "device": "EDGE-R1",
       "interface": "GigabitEthernet0/1",
-      "root_cause": "The WAN interface GigabitEthernet0/1 on EDGE-R1 is administratively shutdown, which inactivates the default route pointing to the ISP. As a result, EDGE-R1 has no route to reach external destinations such as 8.8.8.8 and replies to clients with destination unreachable messages.",
+      "root_cause": "Interface GigabitEthernet0/1 on EDGE-R1 is administratively shut down, severing the WAN connection to ISP-R. Without this interface active, the static default route via 203.0.113.2 cannot be installed into the routing table. Consequently, EDGE-R1 returns ICMP destination unreachable messages to clients attempting to reach external addresses such as 8.8.8.8.",
       "evidence": [
+        "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']",
         "GigabitEthernet0/1     203.0.113.1     YES manual administratively down down",
-        "Gateway of last resort is not set",
-        " shutdown"
+        "Gateway of last resort is not set"
       ],
       "fix_commands": [
         "configure terminal",

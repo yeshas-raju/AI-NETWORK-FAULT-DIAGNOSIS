@@ -13,22 +13,20 @@
       "fault_type": "missing_route",
       "device": "EDGE-R1",
       "interface": null,
-      "root_cause": "EDGE-R1 is missing a default static route pointing to ISP-R across the 203.0.113.0/30 link. Because EDGE-R1 has no route to external networks, traffic destined for public IP addresses such as 8.8.8.8 is dropped at EDGE-R1, resulting in ICMP destination network unreachable replies to clients.",
+      "root_cause": "EDGE-R1 lacks a default route to the ISP router at 203.0.113.2. As a result, EDGE-R1 cannot forward internet-bound traffic received from internal subnets and responds with ICMP destination unreachable messages.",
       "evidence": [
         "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']",
-        "Gateway of last resort is not set",
-        "ip route 10.10.0.0 255.255.0.0 10.10.255.2"
+        "Gateway of last resort is not set"
       ],
       "fix_commands": [
         "configure terminal",
-        "ip route 0.0.0.0 0.0.0.0 203.0.113.2"
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2",
+        "end"
       ]
     },
     "grounding": {
-      "passed": false,
-      "problems": [
-        "evidence not found in any output: SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']"
-      ],
+      "passed": true,
+      "problems": [],
       "warnings": []
     }
   },
@@ -37,14 +35,15 @@
       "fault_type": "missing_route",
       "device": "EDGE-R1",
       "interface": null,
-      "root_cause": "EDGE-R1 is missing a default static route pointing to the ISP next-hop (203.0.113.2). When clients send packets to external destinations such as 8.8.8.8, EDGE-R1 has no matching route and returns ICMP destination unreachable messages.",
+      "root_cause": "EDGE-R1 is missing a default static route pointing to the ISP router (203.0.113.2). When clients attempt to reach external IP addresses such as 8.8.8.8, EDGE-R1 drops the traffic and returns ICMP destination unreachable replies.",
       "evidence": [
-        "Gateway of last resort is not set",
-        "ip route 10.10.0.0 255.255.0.0 10.10.255.2"
+        "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.255.1']",
+        "Gateway of last resort is not set"
       ],
       "fix_commands": [
         "configure terminal",
-        "ip route 0.0.0.0 0.0.0.0 203.0.113.2"
+        "ip route 0.0.0.0 0.0.0.0 203.0.113.2",
+        "end"
       ]
     },
     "grounding": {

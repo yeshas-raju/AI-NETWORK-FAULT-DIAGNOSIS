@@ -7,5 +7,52 @@
   },
   "rules": [
     "GigabitEthernet0/0 is no longer a NAT inside interface"
-  ]
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "nat_misconfig",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/0",
+      "root_cause": "The GigabitEthernet0/0 interface on EDGE-R1 is missing the 'ip nat inside' configuration. Because incoming internal traffic is not identified as coming from an inside NAT interface, Network Address Translation is not performed when traffic exits to the ISP. As a result, outbound packets retain private 10.x.x.x source addresses that cannot receive return traffic from the Internet.",
+      "evidence": [
+        "Outside Interfaces: GigabitEthernet0/1",
+        "Inside Interfaces:",
+        "Hits: 0  Misses: 0"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/0",
+        "ip nat inside"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "nat_misconfig",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/0",
+      "root_cause": "Interface GigabitEthernet0/0 on EDGE-R1 is missing the 'ip nat inside' configuration. Without an inside NAT interface defined, outbound traffic from internal subnets is not translated to the public IP address, causing return packets from the internet to be unroutable and dropped.",
+      "evidence": [
+        "Outside Interfaces: GigabitEthernet0/1",
+        "Inside Interfaces:",
+        "Hits: 0  Misses: 0"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/0",
+        "ip nat inside",
+        "end"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
 }

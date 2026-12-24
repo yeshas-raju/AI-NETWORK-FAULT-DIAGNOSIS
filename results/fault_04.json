@@ -13,7 +13,7 @@
       "fault_type": "missing_route",
       "device": "EDGE-R1",
       "interface": null,
-      "root_cause": "EDGE-R1 is missing a static route for the internal 10.10.0.0/16 network pointing towards CORE-SW (10.10.255.2). Without this route, return traffic un-NATted by EDGE-R1 destined for internal VLAN subnets matches the default route back out to the ISP and is lost. As a result, internal clients cannot receive replies from external hosts.",
+      "root_cause": "EDGE-R1 is missing a static route for the internal 10.10.0.0/16 network pointing to CORE-SW at 10.10.255.2. Without this route, return traffic from external destinations destined for internal clients matches only the default route toward ISP-R and is routed back out to the internet instead of reaching the clients.",
       "evidence": [
         "Gateway of last resort is 203.0.113.2 to network 0.0.0.0",
         "C       10.10.255.0/30 is directly connected, GigabitEthernet0/0",
@@ -36,11 +36,10 @@
       "fault_type": "missing_route",
       "device": "EDGE-R1",
       "interface": null,
-      "root_cause": "EDGE-R1 lacks a static route for the internal 10.10.0.0/16 subnets pointing to CORE-SW (10.10.255.2). Outbound traffic is successfully translated and sent to the ISP, but inbound return packets are de-NATed to their original 10.10.x.x destinations and forwarded back out the default route toward the ISP, dropping the traffic.",
+      "root_cause": "EDGE-R1 is missing a static route for the internal 10.10.0.0/16 subnets pointing to CORE-SW (10.10.255.2). When return traffic from the Internet is translated back to internal host addresses, EDGE-R1 matches its default route and forwards the packets back out toward ISP-R rather than to CORE-SW.",
       "evidence": [
         "Gateway of last resort is 203.0.113.2 to network 0.0.0.0",
         "C       10.10.255.0/30 is directly connected, GigabitEthernet0/0",
-        "L       10.10.255.1/32 is directly connected, GigabitEthernet0/0",
         "S*   0.0.0.0/0 [1/0] via 203.0.113.2"
       ],
       "fix_commands": [

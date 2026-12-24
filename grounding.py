@@ -1,5 +1,5 @@
 """grounding.py - check Gemini's answer against the real output, so made-up facts are caught."""
-from ai_diagnose import FAULT_TYPES
+from ai_diagnose import FAULT_TYPES, client_lines
 
 
 def normalize(text):
@@ -25,7 +25,7 @@ def check(ai, case, findings):
     device = ai.get("device")
     if device is not None and device not in devices:
         problems.append(f"device {device} does not exist in this network")
-        return {"passed": False, "problems": problems}
+        return {"passed": False, "problems": problems, "warnings": []}
 
     # 3. The interface must exist on that device.
     interface = ai.get("interface")
@@ -34,8 +34,9 @@ def check(ai, case, findings):
         if interface not in names:
             problems.append(f"{device} has no interface called {interface}")
 
-    # 4. Every evidence line must really be in the output.
+    # 4. Every evidence line must really be in the device output or the client pings.
     all_raw = "\n".join(d["raw"] for d in devices.values())
+    all_raw += "\n" + "\n".join(client_lines(case))
     for quote in ai.get("evidence", []):
         if not line_exists(quote, all_raw):
             problems.append(f"evidence not found in any output: {quote.strip()}")

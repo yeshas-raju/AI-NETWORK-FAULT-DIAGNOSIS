@@ -13,7 +13,30 @@
       "fault_type": "missing_route",
       "device": "CORE-SW",
       "interface": null,
-      "root_cause": "The default static route pointing to next-hop 10.10.255.1 (EDGE-R1) is missing from CORE-SW. Without a gateway of last resort, CORE-SW cannot route traffic destined outside of the local subnets, dropping external packets and replying with destination unreachable.",
+      "root_cause": "The default route pointing to next-hop 10.10.255.1 (EDGE-R1) is missing from CORE-SW. Without a default gateway of last resort, CORE-SW cannot route traffic destined for external IP addresses such as 8.8.8.8, causing destination unreachable replies to be returned to clients.",
+      "evidence": [
+        "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.99.1']",
+        "GUEST-TEST-PC: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.30.1']",
+        "Gateway of last resort is not set"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "ip route 0.0.0.0 0.0.0.0 10.10.255.1",
+        "end"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "missing_route",
+      "device": "CORE-SW",
+      "interface": null,
+      "root_cause": "CORE-SW lacks a default route pointing towards EDGE-R1 (10.10.255.1). Because there is no default gateway or route for external destinations, CORE-SW drops client traffic bound for external addresses such as 8.8.8.8 and sends ICMP unreachable responses.",
       "evidence": [
         "SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.99.1']",
         "GUEST-TEST-PC: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.30.1']",
@@ -25,11 +48,8 @@
       ]
     },
     "grounding": {
-      "passed": false,
-      "problems": [
-        "evidence not found in any output: SALES-LT: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.99.1']",
-        "evidence not found in any output: GUEST-TEST-PC: ping 8.8.8.8 received 0/4, unreachable replies from ['10.10.30.1']"
-      ],
+      "passed": true,
+      "problems": [],
       "warnings": []
     }
   }

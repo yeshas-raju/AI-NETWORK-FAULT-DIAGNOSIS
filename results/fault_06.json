@@ -8,5 +8,51 @@
   "rules": [
     "GigabitEthernet0/0 IP changed from 10.10.255.1 to 10.10.255.5",
     "static route 10.10.0.0/16 is still configured but not in the routing table, its next hop 10.10.255.2 is unreachable"
-  ]
+  ],
+  "ai_with_rules": {
+    "ai": {
+      "fault_type": "ip_mismatch",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/0",
+      "root_cause": "The IP address on EDGE-R1 GigabitEthernet0/0 was misconfigured as 10.10.255.5/30 instead of 10.10.255.1/30, placing it in a different /30 subnet than CORE-SW's GigabitEthernet1/0/2 (10.10.255.2/30). Because of this subnet mismatch, CORE-SW cannot reach its default gateway and EDGE-R1 cannot reach internal subnets via 10.10.255.2. As a result, client traffic to the internet fails.",
+      "evidence": [
+        "GigabitEthernet1/0/2   10.10.255.2     YES manual up                    up",
+        "GigabitEthernet0/0     10.10.255.5     YES manual up                    up"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/0",
+        "ip address 10.10.255.1 255.255.255.252"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  },
+  "ai_alone": {
+    "ai": {
+      "fault_type": "ip_mismatch",
+      "device": "EDGE-R1",
+      "interface": "GigabitEthernet0/0",
+      "root_cause": "Interface GigabitEthernet0/0 on EDGE-R1 is configured with IP address 10.10.255.5/30 instead of 10.10.255.1/30. Because EDGE-R1 and CORE-SW reside on different subnets, CORE-SW cannot reach its default gateway (10.10.255.1). As a result, all client traffic destined for the internet fails to route past CORE-SW.",
+      "evidence": [
+        "GigabitEthernet1/0/2   10.10.255.2     YES manual up                    up",
+        "GigabitEthernet0/0     10.10.255.5     YES manual up                    up",
+        "S*   0.0.0.0/0 [1/0] via 10.10.255.1"
+      ],
+      "fix_commands": [
+        "configure terminal",
+        "interface GigabitEthernet0/0",
+        "ip address 10.10.255.1 255.255.255.252",
+        "exit"
+      ]
+    },
+    "grounding": {
+      "passed": true,
+      "problems": [],
+      "warnings": []
+    }
+  }
 }
