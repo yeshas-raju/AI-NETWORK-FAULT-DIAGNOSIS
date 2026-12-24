@@ -35,7 +35,7 @@ Find the ONE root cause. If the network is working as designed, use fault_type "
   "device": "the hostname where the fault is, or null if none",
   "interface": "the full interface name, e.g. GigabitEthernet0/1, or null",
   "root_cause": "2-3 plain-English sentences explaining the cause and why users are affected",
-    "evidence": ["2-4 lines copied EXACTLY, character for character, from the client or device output below, never from the rule findings"],
+  "evidence": ["2-4 lines copied EXACTLY, character for character, from the client or device output below, never from the rule findings"],
   "fix_commands": ["the IOS commands to fix it, in order, starting with configure terminal"]
 }}
 {findings}
@@ -44,13 +44,19 @@ Find the ONE root cause. If the network is working as designed, use fault_type "
 {devices}"""
 
 
-def build_prompt(case, findings=None):
-    """Turn one case (and optionally the rule findings) into the text we send."""
-    clients = []
+def client_lines(case):
+    """One summary line per client ping, e.g. 'SALES-LT: ping 8.8.8.8 received 4/4, ...'."""
+    lines = []
     for pc, pings in case["clients"].items():
         for ping in pings:
-            clients.append(f"{pc}: ping {ping['target']} received {ping['received']}/{ping['sent']}, "
-                           f"unreachable replies from {ping['unreachable_from'] or 'nobody'}")
+            lines.append(f"{pc}: ping {ping['target']} received {ping['received']}/{ping['sent']}, "
+                         f"unreachable replies from {ping['unreachable_from'] or 'nobody'}")
+    return lines
+
+
+def build_prompt(case, findings=None):
+    """Turn one case (and optionally the rule findings) into the text we send."""
+    clients = client_lines(case)
 
     devices = []
     for name, device in case["devices"].items():
@@ -69,6 +75,7 @@ def build_prompt(case, findings=None):
     return PROMPT.format(network=NETWORK, findings_intro=findings_intro,
                          fault_types=FAULT_TYPES, findings=findings_text,
                          clients="\n".join(clients), devices="\n\n".join(devices))
+
 
 def diagnose(case, findings=None, tries=4):
     """Send the prompt to Gemini and return its answer as a Python dictionary."""
